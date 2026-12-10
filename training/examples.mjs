@@ -1,26 +1,26 @@
 // Generate imitation examples from two territory-seeking players.
-import {newGame, free, target, encode, step} from '../game.mjs';
+import {N, newGame, free, target, encode, step} from '../game.mjs';
 import {writeFileSync} from 'node:fs';
 const examples=[];
 function score(g,p,t) {
   const start=target(p,t);
   if (!free(g.cells,start)) return -100;
   const seen=g.cells.slice(), queue=[start];
-  seen[start.y*9+start.x]=3;
+  seen[start.y*N+start.x]=3;
   let near=0;
   for(let i=0;i<queue.length;i++) {
     const pos=queue[i];
     for(const turn of [-1,0,1,2]){
       const n=target(pos,turn);
       if(free(seen,n)){
-        seen[n.y*9+n.x]=3; queue.push(n);
+        seen[n.y*N+n.x]=3; queue.push(n);
         if(i===0) near++;
       }
     }
   }
   return queue.length+near*.5+Math.random()*.4;
 }
-for(let game=0;game<1200;game++){
+for(let game=0;game<500;game++){
   const g=newGame();
   while(g.result===null){
     const turns=g.players.map((p,i)=>{
