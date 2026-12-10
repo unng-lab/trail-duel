@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11181c"><title>След — дуэль с нейросетью</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>След<span>.</span></h1><p>Дуэль с нейросетью</p></header>
+  <section class="layout" aria-label="Игра">
+    <div class="arena">
+      <div class="bar"><span><i></i> Вы</span><b id="counter">Ход 00</b><span>Бот <i class="amber"></i></span></div>
+      <canvas width="540" height="540" aria-label="Игровое поле девять на девять"></canvas>
+      <div class="controls"><button id="left" disabled>↶ Влево</button><button id="right" disabled>Вправо ↷</button></div>
+    </div>
+    <aside><div class="panel"><div class="dash"></div><h2 id="status" aria-live="polite">Загрузка…</h2>
+      <p>Оставляйте за собой след. Продержитесь дольше бота, избегая стен и обоих следов.</p>
+      <button id="action" disabled>Начать игру</button></div>
+      <div class="guide"><h3>Управление</h3><p><kbd>←</kbd> <kbd>→</kbd> Поворот относительно движения. Без команды вы едете прямо.</p><p><kbd>Пробел</kbd> Пауза</p></div>
+    </aside>
+  </section>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body></html>
