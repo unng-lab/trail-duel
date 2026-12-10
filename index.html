@@ -10,14 +10,19 @@
   <header><h1>След<span>.</span></h1><p>Дуэль с нейросетью</p></header>
   <section class="layout" aria-label="Игра">
     <div class="arena">
-      <div class="bar"><span><i></i> Вы</span><b id="counter">Ход 00</b><span>Бот <i class="amber"></i></span></div>
+      <div class="bar"><span><i></i> Вы</span><b id="counter">0:00</b><span>Бот <i class="amber"></i></span></div>
       <canvas width="540" height="540" aria-label="Игровое поле 17 на 17"></canvas>
-      <div class="controls"><button id="left" disabled>↶ Влево</button><button id="right" disabled>Вправо ↷</button></div>
+      <div class="controls" aria-label="Направление движения">
+        <button data-dir="3" aria-label="Влево" disabled>←</button>
+        <button data-dir="0" aria-label="Вверх" disabled>↑</button>
+        <button data-dir="2" aria-label="Вниз" disabled>↓</button>
+        <button data-dir="1" aria-label="Вправо" disabled>→</button>
+      </div>
     </div>
     <aside><div class="panel"><div class="dash"></div><h2 id="status" aria-live="polite">Загрузка…</h2>
       <p>Отрежьте боту путь. Серые блоки и оба следа непроходимы. Кто врежется первым, проиграет.</p>
       <button id="action" disabled>Начать игру</button></div>
-      <div class="guide"><h3>Управление</h3><p><kbd>←</kbd> <kbd>→</kbd> Поворот относительно движения. Без команды вы едете прямо.</p><p><kbd>Пробел</kbd> Пауза</p></div>
+      <div class="guide"><h3>Управление</h3><p><kbd>W</kbd> вверх · <kbd>A</kbd> влево · <kbd>S</kbd> вниз · <kbd>D</kbd> вправо. Нажмите один раз, чтобы сменить направление.</p><p><kbd>Пробел</kbd> Пауза</p></div>
     </aside>
   </section>
 </main>
